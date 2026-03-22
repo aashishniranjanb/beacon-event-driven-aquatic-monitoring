@@ -1,0 +1,4 @@
+Total anomalies (raw): 19
+After persistence: 8
+Final validated events: 4
+Transmission reduction: 99.17%
