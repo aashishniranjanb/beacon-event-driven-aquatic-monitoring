@@ -1,10 +1,15 @@
-# 🌊 BECON: Biophysically Evaluated Anomaly Classification Node
+# 🌊 BEACON: Event-Driven Aquatic Monitoring
 
-[![IEEE - Ready](https://img.shields.io/badge/IEEE-Ready-blue.svg)](https://ieee.org)
+<div align="center">
+
+[![IEEE - Research](https://img.shields.io/badge/IEEE-Paper-blue.svg)](paper/main.tex)
 [![License - MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python - 3.8+](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
+[![Status - Production](https://img.shields.io/badge/Status-Production--Ready-red.svg)](https://github.com/aashishniranjanb/beacon-event-driven-aquatic-monitoring)
 
-**BECON** is an ultra-low-power, event-driven anomaly detection framework designed for real-time aquatic monitoring. By combining multivariate statistical boundaries with biophysically-informed temporal constraints, BECON achieves high detection sensitivity while reducing communication telemetry by over **99%**.
+**Integrated Multivariate Anomaly Detection and Biophysically-Informed Validation for Ultra-Low-Power IoT.**
+
+</div>
 
 ---
 
@@ -12,73 +17,73 @@
 
 ![System Architecture](figures/fig1_architecture.png)
 
-The BEACON node integrates multi-parameter sensing (DO, Turbidity, pH, Temperature) into a hierarchical decision pipeline:
-1. **Adaptive Normalization**: Standardizes raw sensor data using rolling statistical windows.
-2. **Mahalanobis statistical Gating**: Detects multivariate deviations using a regularized covariance model.
-3. **$\chi^2$ Thresholding & Persistence**: Filters transient sensor noise through statistical probability gates.
-4. **Biophysical Validation**: Enforces ecological consistency (e.g., the inverse relationship between DO and Turbidity during bloom/hypoxic events).
+BEACON (Biophysically Evaluated Anomaly Classification Node) is designed to solve the **Baseline Fatigue** challenge in aquatic environmental monitoring. By combining covariance-aware statistical modeling with real-world ecological constraints, BEACON identifies meaningful events (e.g., Algal Blooms, Hypoxia) while reducing communication energy by over **99%**.
+
+### 🛠️ The Dual-Stage Pipeline
+1.  **Statistical Gating**: Computes the **Regularized Mahalanobis Distance** to detect multivariate deviations from a learned baseline.
+2.  **Biophysical Validation**: Enforces **Temporal Slope Constraints** (e.g., the inverse relationship between DO and Turbidity) to reject transient statistical noise.
 
 ---
 
 ## 🚀 Key Features
 
-- **Multivariate Intelligence**: Leverages the Mahalanobis distance to capture complex inter-parameter correlations.
-- **Energy-Efficient by Design**: Communication hardware only activates upon validated event detection.
-- **Noise Robustness**: Dual-stage filtering rejects sensor jitter and environmental fluctuations that trigger standard threshold-based systems.
-- **Real-World Validated**: Tested against NERRS environmental datasets with injected hypoxic stressors.
+- **99.17% Efficiency**: Reduces daily transmissions from 96 to near-zero under normal conditions.
+- **Hardware-Aware**: Optimized for low-memory, low-power MCUs (Edge Computing).
+- **Domain-Integrated**: Validates anomalies against real-world biophysical trends, minimizing false positives.
+- **Modular Design**: Separated configuration, source, and data layers for research reproducibility.
 
 ---
 
-## 📊 Performance at a Glance
+## 📊 Performance Benchmark
 
-| Metric | Traditional Periodic | BECON (Proposed) |
-| :--- | :--- | :--- |
-| **Transmissions / Day** | 96 (at 15-min intervals) | **< 1** (Normal Conditions) |
-| **Power Savings** | Baseline | **~99.17% reduction** |
-| **False Alarms** | High (Threshold-based) | **Minimal** (Biophysical-Gated) |
+| Monitoring Method | Power Consumption | Data Fidelity | False Positives |
+| :--- | :---: | :---: | :---: |
+| **Periodic Telemetry** | High (Continuous) | Redundant | High |
+| **Simple Thresholding** | Low | Variable | High |
+| **BEACON (Ours)** | **Ultra-Low** | **Event-Specific** | **Minimal** |
 
 ---
 
 ## 📁 Repository Structure
 
 ```text
-.
-├── generate_figures.py        # Main pipeline: Figures 3, 4, 5, 6
-├── generate_fig7_combined.py # Intelligence Demo: Transient Suppression (Fig 7)
-├── data.csv                  # Baseline NERRS-style dataset
-├── README.md                 # Project documentation
-└── [figures]                 # Generated IEEE publication assets
+beacon-aqua-sense/
+├── src/                    # Core Detection Logic
+│   ├── pipeline.py         # Main Execution Entry
+│   └── config.py           # Thresholds & Parameters
+├── data/                   # Environmental Datasets
+├── paper/                  # IEEE LaTeX Source
+├── figures/                # Publication-Ready Visuals
+├── results/                # Execution Summaries
+└── requirements.txt        # Dependency Management
 ```
 
 ---
 
-## 🛠️ Installation & Setup
+## 🛠️ Usage Guide
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/aashishniranjanb/BECON.git
-   cd BECON
-   ```
+### **1. Setup Environment**
+```bash
+# Clone the repository
+git clone https://github.com/aashishniranjanb/beacon-event-driven-aquatic-monitoring.git
+cd beacon-event-driven-aquatic-monitoring
 
-2. **Install dependencies**:
-   ```bash
-   pip install numpy pandas matplotlib scipy
-   ```
+# Install dependencies
+pip install -r requirements.txt
+```
 
-3. **Run the pipeline**:
-   ```bash
-   # Generate standard IEEE results
-   python generate_figures.py
+### **2. Run Analysis**
+```bash
+# Execute the full pipeline (Detection + Plotting)
+python src/pipeline.py
+```
 
-   # Generate the False-Positive Suppression Case Study
-   python generate_fig7_combined.py
-   ```
+### **3. Review Outcomes**
+Check the `figures/` directory for IEEE assets and `results/output_summary.txt` for the final transmission reduction statistics.
 
 ---
 
 ## 📖 Citation
-
-If you use this work in your research, please cite our IEEE paper:
 
 ```latex
 @proceedings{becon2026,
@@ -91,5 +96,6 @@ If you use this work in your research, please cite our IEEE paper:
 
 ---
 
-## 👋 Acknowledgments
-Evaluation data provided by the **National Estuarine Research Reserve System (NERRS)**. Developed for researchers in aquaculture and environmental informatics.
+## 👋 Contacts & Contributions
+Created by **Aashish Niranjan B.** for the BEACON Architecture project.
+For researchers in **Internet of Ocean Things (IoOT)** and **Aquaculture Informatics**.

@@ -1,0 +1,93 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+
+\title{BEACON: A Biophysically Evaluated Anomaly Classification Node for Ultra-Low-Power Aquatic Monitoring}
+
+\author{
+\IEEEauthorblockN{Aashish Niranjan B.}
+\IEEEauthorblockA{
+Department of Electronics and Communication Engineering\\
+SRM Institute of Science and Technology\\
+Email: aashish@example.com}
+}
+
+\begin{document}
+
+\maketitle
+
+% ---------------- ABSTRACT ----------------
+\begin{abstract}
+Aquatic monitoring systems often rely on periodic data transmission, leading to inefficient energy usage and unreliable anomaly detection under naturally varying conditions. This work presents BEACON, a low-power event-driven sensing architecture designed for aquatic environments. The proposed system combines multivariate anomaly detection using a regularized Mahalanobis distance with a temporal validation stage based on domain-specific behavior of dissolved oxygen and turbidity. Evaluation on real-world environmental data shows that the system remains stable under normal conditions, effectively suppresses false alarms, and achieves over 99\% communication reduction.
+\end{abstract}
+
+\section{Introduction}
+Monitoring aquatic environments is essential for maintaining ecosystem stability. Suddern changes in water quality parameters, particularly dissolved oxygen (DO) and turbidity, can indicate critical events such as hypoxia or algal blooms. Traditional systems rely on periodic telemetry, which consumes excessive energy and produces frequent false alarms.
+
+In this work, we propose BEACON, a dual-stage event-driven sensing architecture. By combining covariance-aware statistical modeling with biophysical trend analysis, we ensure that only physically meaningful events trigger communication.
+
+\section{System Architecture}
+Fig.~\ref{fig:architecture} illustrates the proposed BEACON architecture, highlighting the hierarchical decision pipeline from sensing to transmission.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig1_architecture.png}
+\caption{Proposed BEACON system architecture.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Data Processing Pipeline}
+Fig.~\ref{fig:pipeline} shows the signal transformation and validation logic.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig2_pipeline.png}
+\caption{Data processing pipeline flow.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Methodology}
+The system utilizes a regularized Mahalanobis distance $D^2(t)$ for statistical gating:
+\begin{equation}
+D^2(t) = (x(t) - \mu)^T (\Sigma + \lambda I)^{-1} (x(t) - \mu)
+\end{equation}
+followed by a $\chi^2$ threshold and biophysical slope validation.
+
+\section{Experimental Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig3_mahal.png}
+\caption{Squared Mahalanobis distance with $\chi^2$ threshold.}
+\label{fig:mahal}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig4_slope.png}
+\caption{Temporal slope validation of DO and turbidity.}
+\label{fig:slope}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig5_events.png}
+\caption{Final event detection timeline demonstrating selectivity.}
+\label{fig:events}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig6_comm.png}
+\caption{Communication reduction (99.17\%) compared to periodic telemetry.}
+\label{fig:comm}
+\end{figure}
+
+\section{Conclusion}
+BEACON provides a robust and energy-efficient solution for autonomous aquatic monitoring, demonstrating significant communication savings while maintaining high detection integrity.
+
+\end{document}
