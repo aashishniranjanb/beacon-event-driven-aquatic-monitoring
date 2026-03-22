@@ -148,7 +148,7 @@ plt.xlabel("Time")
 plt.ylabel("$D^2$")
 plt.legend()
 plt.tight_layout()
-plt.savefig("fig3_mahal.png", dpi=300)
+plt.savefig("figures/fig3_mahal.png", dpi=300)
 
 # -----------------------------
 # 9. FIGURE 4 — SLOPE VALIDATION
@@ -171,7 +171,7 @@ plt.xlabel("Time")
 plt.ylabel("Normalized Value")
 plt.legend()
 plt.tight_layout()
-plt.savefig("fig4_slope.png", dpi=300)
+plt.savefig("figures/fig4_slope.png", dpi=300)
 
 # -----------------------------
 # 10. FIGURE 5 — FINAL EVENTS
@@ -188,7 +188,7 @@ plt.xlabel("Time")
 plt.ylabel("Dissolved Oxygen (mg/L)")
 plt.legend()
 plt.tight_layout()
-plt.savefig("fig5_events.png", dpi=300)
+plt.savefig("figures/fig5_events.png", dpi=300)
 
 # -----------------------------
 # 11. FIGURE 6 — COMMUNICATION
@@ -204,7 +204,7 @@ plt.bar(["Periodic (Fixed)", "Proposed (Event-Driven)"], [periodic_tx, proposed_
 plt.title("Communication Frequency Comparison")
 plt.ylabel("Transmissions / Day")
 plt.tight_layout()
-plt.savefig("fig6_comm.png", dpi=300)
+plt.savefig("figures/fig6_comm.png", dpi=300)
 
 # -----------------------------
 # 12. PRINT SUMMARY
@@ -244,5 +244,5 @@ ax1.legend(lines_1 + lines_2, labels_1 + labels_2, loc='upper left')
 
 plt.title("Biophysical Signature of Hypoxic Event (Zoomed)")
 plt.tight_layout()
-plt.savefig("fig7_zoom.png", dpi=300)
+plt.savefig("figures/fig7_zoom.png", dpi=300)
 

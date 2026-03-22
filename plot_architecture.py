@@ -41,4 +41,4 @@ ax.set_ylim(-0.5, 6.5)
 ax.set_title("BEACON Architecture: Dual-Stage Event-Driven Pipeline")
 
 plt.tight_layout()
-plt.savefig("fig1_architecture.png", dpi=300)
+plt.savefig("figures/fig1_architecture.png", dpi=300)

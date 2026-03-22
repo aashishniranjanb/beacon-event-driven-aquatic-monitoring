@@ -78,4 +78,4 @@ lines_2, labels_2 = ax2.get_legend_handles_labels()
 plt.gca().legend(lines_1 + lines_2, labels_1 + labels_2, loc='upper left')
 
 plt.tight_layout()
-plt.savefig("fig7_zoom_combined.png", dpi=300)
+plt.savefig("figures/fig7_zoom_combined.png", dpi=300)
